@@ -1,0 +1,45 @@
+@startuml i2c-stop-and-bus-free
+' Edges in ns, copied from docs/captures/quick-run.sal
+title I2C STOP and the shortest bus-free time, measured
+scale 1000 as 45 pixels
+hide time-axis
+
+concise "Bus" as BUS
+binary "SCL" as SCL
+binary "SDA" as SDA
+
+@0
+BUS is "Last bit"
+SCL is low
+SDA is low
+
+@3000
+BUS is "STOP"
+SCL is high
+
+@7260
+BUS is "Bus free"
+SDA is high
+
+@13280
+BUS is "START"
+SDA is low
+
+@17340
+BUS is "Next address"
+SCL is low
+
+@17620
+SDA is high
+
+@23480
+SCL is high
+
+@27000
+
+SCL@3000 <-> @7260 : STOP setup\n4.26 us (min 4.0)
+SDA@7260 <-> @13280 : Bus free\n6.02 us (min 4.7)
+SCL@13280 <-> @17340 : START hold\n4.06 us (min 4.0)
+
+caption Limits: LPS22HH datasheet Table 7, standard mode
+@enduml

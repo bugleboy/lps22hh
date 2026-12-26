@@ -1,0 +1,52 @@
+@startuml i2c-start-and-data
+' Edges in ns, copied from docs/captures/quick-run.sal
+title I2C START and first address bits (0x5D), measured
+scale 1000 as 45 pixels
+hide time-axis
+
+concise "Bus" as BUS
+binary "SCL" as SCL
+binary "SDA" as SDA
+
+@0
+BUS is "Idle"
+SCL is high
+SDA is high
+
+@3000
+BUS is "START"
+SDA is low
+
+@7040
+BUS is "Bit 6 = 1"
+SCL is low
+
+@7300
+SDA is high
+
+@13200
+SCL is high
+
+@17280
+BUS is "Bit 5 = 0"
+SCL is low
+
+@17400
+SDA is low
+
+@23440
+SCL is high
+
+@27520
+SCL is low
+
+@27700
+
+SDA@3000 <-> @7040 : START hold\n4.04 us (min 4.0)
+SDA@7300 <-> @13200 : Data setup\n5.90 us (min 0.25)
+SCL@7040 <-> @13200 : Clock low\n6.16 us (min 4.7)
+SCL@13200 <-> @17280 : Clock high\n4.08 us (min 4.0)
+SDA@13200 <-> @23440 : Clock period\n10.24 us = 97.7 kHz (max 100 kHz)
+
+caption Limits: LPS22HH datasheet Table 7, standard mode
+@enduml

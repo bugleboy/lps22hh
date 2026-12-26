@@ -1,0 +1,46 @@
+@startuml i2c-repeated-start
+' Edges in ns, copied from docs/captures/quick-run.sal
+title I2C repeated START, measured
+scale 1000 as 45 pixels
+hide time-axis
+
+concise "Bus" as BUS
+binary "SCL" as SCL
+binary "SDA" as SDA
+
+@0
+BUS is "ACK"
+SCL is high
+SDA is low
+
+@1240
+BUS is "SDA released"
+SCL is low
+
+@1500
+SDA is high
+
+@7400
+BUS is "Repeated START"
+SCL is high
+
+@13440
+SDA is low
+
+@17480
+BUS is "Address again, to read"
+SCL is low
+
+@17760
+SDA is high
+
+@23640
+SCL is high
+
+@27000
+
+SCL@7400 <-> @13440 : Repeated START setup\n6.04 us (min 4.7)
+SDA@13440 <-> @17480 : START hold\n4.04 us (min 4.0)
+
+caption Limits: LPS22HH datasheet Table 7, standard mode
+@enduml
