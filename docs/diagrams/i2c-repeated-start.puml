@@ -1,7 +1,7 @@
 @startuml i2c-repeated-start
 ' Edges in ns, copied from docs/captures/quick-run.sal
 title I2C repeated START, measured
-scale 1000 as 45 pixels
+scale 1000 as 31 pixels
 hide time-axis
 
 concise "Bus" as BUS

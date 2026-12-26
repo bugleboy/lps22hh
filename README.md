@@ -125,6 +125,16 @@ that run, so its height case failed as expected; the other 14 cases passed.
 | STOP setup | 4.22 us min | 4.0 us min |
 | Bus free | 6.02 us min | 4.7 us min |
 
+These diagrams show one real example of each, drawn to scale from the captured
+edges. Their values are typical, so some are longer than the shortest times in
+the table.
+
+![I2C START and first address bits](docs/diagrams/i2c-start-and-data.svg)
+
+![I2C repeated START](docs/diagrams/i2c-repeated-start.svg)
+
+![I2C STOP, bus free and the next START](docs/diagrams/i2c-stop-and-bus-free.svg)
+
 Clock high and START hold have little margin. The analyzer times edges at one
 voltage threshold with 20 ns resolution, while the datasheet measures at 20%
 and 80% of the supply, so this is not a compliance test. Data hold stayed below
